@@ -1,0 +1,17 @@
+transform = consigo mexer no posicionamento através das medidas X, Y
+
+bg = background
+
+useState = guarda um valor que pode mudar enquanto o usuário usa a página. Quando o valor muda, atualiza a interface 
+
+gridTemplateColumns = define a distância das colunas
+
+gridColumn = define em quais colunas um item do grid fica
+
+padding = aumenta a área clicável e deixa o texto mais "confortável"
+
+border-box = faz com que a width e a height de um elemento já incluam o padding e a border
+
+flexDirection = define para qual direção são organizados 
+
+marginBottom = cria uma "margem invisivel" para não ficar grudado com outro elemento
