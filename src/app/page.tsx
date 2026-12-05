@@ -16,24 +16,26 @@ export default function Home() {
   </div>
 ))}
 
+function confirmarCampeao() {
+  if (!campeao) {
+    return;
+  }
+
+  if (summonerAtual >= 10) {
+    return;
+  }
+
+  setCampeoesEscolhidos((anteriores) => [
+    ...anteriores,
+    campeao
+  ]);
+  setCampeao(null);
+  setSummonerAtual((atual) => atual + 1);
+}
+
 
 function pegarImagem(nome: string) {
-
-    
-      if (!campeao) {
-        return;
-      }
-
-      if (summonerAtual >= 10) {
-       return;
-      }
-        setCampeoesEscolhidos([...campeoesEscolhidos, campeao]);
-        setCampeao(null);
-        setSummonerAtual(summonerAtual + 1);
-
-
-  
-  const nomesEspeciais: { [key: string]: string } = { // Corrige nomes que possuem identificadores diferentes na Riot
+  const nomesEspeciais: { [key: string]: string } = {
     "Kha'Zix": "Khazix",
     "LeBlanc": "Leblanc",
     "Aurelion Sol": "AurelionSol",
@@ -54,19 +56,13 @@ function pegarImagem(nome: string) {
     "Twisted Fate": "TwistedFate",
     "Vel'Koz": "Velkoz",
     "Wukong": "MonkeyKing",
-    "Xayah": "Xayah",
     "Xin Zhao": "XinZhao",
-    "Zoe": "Zoe",
-
   };
 
-  
-  const nomeArquivo = nomesEspeciais[nome] || nome;// Se o nome estiver na lista, utiliza o nome corrigido
+  const nomeArquivo = nomesEspeciais[nome] || nome;
 
-  
-  return `https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/${nomeArquivo}.png`;// url das imagens 
+  return `https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/${nomeArquivo}.png`;
 }
-
 
 
 
@@ -106,12 +102,13 @@ function pegarImagem(nome: string) {
 
 
         <div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #3b82f6", marginBottom: "10px",background: "#1f2937", color: "white"}}> {campeao || "Summoner 1"}</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #3b82f6", marginBottom: "10px", background: "#1f2937", color: "white" }}>Summoner 2</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #3b82f6", marginBottom: "10px", background: "#1f2937", color: "white" }}>Summoner 3</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #3b82f6", marginBottom: "10px", background: "#1f2937", color: "white" }}>Summoner 4</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #3b82f6", background: "#1f2937", color: "white" }}>Summoner 5</div>
-        </div>
+    {[0, 1, 2, 3, 4].map((index) => (
+    <div key={index} style={{width: "220px", height: "75px", border: "1px solid #3b82f6", background: "#1f2937", color: "white" }}>
+      {campeoesEscolhidos[index] || `Summoner ${index + 1}`}
+
+    </div>
+  ))}
+</div>
 
 
 
@@ -164,22 +161,22 @@ function pegarImagem(nome: string) {
 
 
 
-        <div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #ef4444", marginBottom: "10px", background: "#3f1d1d", color: "white" }}>Summoner 6</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #ef4444", marginBottom: "10px", background: "#3f1d1d", color: "white" }}>Summoner 7</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #ef4444", marginBottom: "10px", background: "#3f1d1d", color: "white" }}>Summoner 8</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #ef4444", marginBottom: "10px", background: "#3f1d1d", color: "white" }}>Summoner 9</div>
-          <div style={{ width: "220px", height: "75px", border: "1px solid #ef4444", background: "#3f1d1d", color: "white" }}>Summoner 10</div>
-        </div>
-
+<div>
+  {[5, 6, 7, 8, 9].map((index) => (
+    <div key={index} style={{ width: "220px", height: "75px", border: "1px solid #ef4444", marginBottom: "10px", background: "#3f1d1d", color: "white"}}>
+      {campeoesEscolhidos[index] || `Summoner ${index + 1}`}
+    </div>
+  ))}
+</div>
         
 
 
 
 
-<button style={{transform: "translateX(550px)", color: "yellow", background: "gray", border: "1px solid yellow", fontWeight: "bold", cursor: "pointer", letterSpacing: "2px", fontSize: "20px",}}>
+<button
+  onClick={confirmarCampeao} disabled={!campeao || summonerAtual >= 10} style={{ transform: "translateX(550px)", color: "yellow", background: "gray", border: "1px solid yellow", fontWeight: "bold", cursor: "pointer", letterSpacing: "2px",fontSize: "20px", }}>
   <h1>
-    PRONTO
+    {summonerAtual >= 10 ? "Finalizado" : "PRONTO"}
   </h1>
 </button>
 
