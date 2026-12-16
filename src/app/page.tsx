@@ -6,31 +6,69 @@ import Timer from "../components/timer";
 
 export default function Home() {
   const [campeao, setCampeao] = useState<string | null>(null); // criando um estado para armazenar o campeão selecionado começando com nulo, porque não tem campeão selecioando :P
-  const [rotaSelecionada, setRotaSelecionada] = useState("TODAS");
-  const [summonerAtual, setSummonerAtual] = useState(0);
-  const [campeoesEscolhidos, setCampeoesEscolhidos] = useState<string[]>([]);
-  
-{campeoes.map((nome) => ( // mapeia os campeões e cria uma div para cada um deles, com a classe campeao e a key sendo o nome do campeão
-  <div className="campeao" key={nome}>
-    {nome}
-  </div>
-))}
+  const [rotaSelecionada, setRotaSelecionada] = useState("TODAS");// criando um estado para armazenar a rota selecionada, começando com "TODAS"
+  const [summonerAtual, setSummonerAtual] = useState(0);// criando um estado para armazenar o summoner atual, começando com 0
+  const [campeoesEscolhidos, setCampeoesEscolhidos] = useState<string[]>([]);// criando um estado para armazenar os campeões escolhidos, começando com um array vazio
+  const [campeoesBanidos, setCampeoesBanidos] = useState<string[]>([]);// criando um estado para armazenar os campeões banidos, começando com um array vazio
+  const [fase, setFase] = useState<"BANIMENTO" | "SELECAO">("BANIMENTO");// criando um estado para armazenar a fase do jogo, que pode ser "BANIMENTO" ou "SELECAO", começando com "BANIMENTO"
 
-function confirmarCampeao() {
+{campeoes.map((nome) => {
+
+  const campeaoBanido = campeoesBanidos.includes(nome);
+  if 
+
+  return (
+    <div className="campeao" key={nome}>
+      {nome}
+    </div>
+  );
+
+})}
+
+function confirmarCampeao() { 
   if (!campeao) {
     return;
   }
+
+  if (fase === "BANIMENTO") { // primeira fase, banimento
+      if (campeoesBanidos.includes(campeao)) {// Impede de banir o mesmo campeão duas vezes
+    alert("Esse campeão já foi banido!");
+    return;
+ }   
+
+const novosBanidos = [...campeoesBanidos, campeao];
+setCampeoesBanidos(novosBanidos);
+setCampeao(null);
+
+  }
+
+
+    const novosBanidos = [...campeoesBanidos, campeao];// Adiciona o campeão ao array de banidos
+
+    setCampeoesBanidos(novosBanidos);
+    setCampeao(null);
+
+   
+    if (novosBanidos.length === 10) { // Quando chegar a 10 banimentos, começa a seleção
+      setFase("SELECAO");
+    }
+
+  if (campeoesEscolhidos.includes(campeao)) { // se um campeão já foi selecionado, exibe um alerta e retorna sem fazer nada
+  alert("Esse campeão já foi selecionado!");
+  return;
+}
 
   if (summonerAtual >= 10) {
     return;
   }
 
-  setCampeoesEscolhidos((anteriores) => [
+  setCampeoesEscolhidos((anteriores) => [ // set a lista de campeões escolhidos, adicionando o campeão selecionado à lista
     ...anteriores,
     campeao
   ]);
   setCampeao(null);
   setSummonerAtual((atual) => atual + 1);
+  return;
 }
 
 
@@ -101,10 +139,10 @@ function pegarImagem(nome: string) {
 
 
 
-        <div>
+        <div> 
     {[0, 1, 2, 3, 4].map((index) => (
     <div key={index} style={{width: "220px", height: "75px", border: "1px solid #3b82f6", background: "#1f2937", color: "white" }}>
-      {campeoesEscolhidos[index] || `Summoner ${index + 1}`}
+      {campeoesEscolhidos[index] || `Summoner ${index + 1}`} 
 
     </div>
   ))}
@@ -199,6 +237,7 @@ function pegarImagem(nome: string) {
 //Caixa de banimento.CONCLUIDO
 //Adicionar a foto dos campeoes.CONCLUIDO
 //Deixar o site mais bonito. ANDAMENTO
-//acrecentar o tempo de banimento e de escolha.
-//Quando eu clicar no personagem e depois no botão pronto, ele vai para o invocador 1 e não vai mais aparecer na lista de campeões. ANDAMENTO
+//acrecentar o tempo de banimento e de escolha.CONCLUIDO
+//Quando eu clicar no personagem e depois no botão pronto, ele vai para o invocador 1 e assim por diante.CONCLUIDO
+//Sessão de Banimentos.Andamento 
 

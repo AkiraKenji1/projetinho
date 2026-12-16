@@ -61,6 +61,12 @@
   transform: scale(1.05);
 }
 
+.campeao.banido {
+  filter: grayscale(100%);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .rotas {
   display: flex;
   justify-content: center;

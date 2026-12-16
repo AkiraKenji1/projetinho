@@ -19,3 +19,5 @@ marginBottom = cria uma "margem invisivel" para não ficar grudado com outro ele
 box-shadow adiciona uma sombra ao redor da caixa de um elemento em CSS.
 
 useEffect = faz o React executar um código depois que a tela é renderizada, geralmente para conversar com algo fora do React
+
+includes = verifica se algo existe dentro de uma string ou array, voltando como true ou false
