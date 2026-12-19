@@ -21,3 +21,8 @@ box-shadow adiciona uma sombra ao redor da caixa de um elemento em CSS.
 useEffect = faz o React executar um código depois que a tela é renderizada, geralmente para conversar com algo fora do React
 
 includes = verifica se algo existe dentro de uma string ou array, voltando como true ou false
+
+disabled serve para desabilitar um elemento, impedindo que o usuário interaja com ele.
+
+|| = Ele retorna o primeiro operando que for "truthy". Se nenhum for, retorna o último operando. ( Truthy é um valor que o JavaScript trata como true quando precisa de um booleano, por exemplo num if ou num ||.
+ O oposto é falsy, um valor que vira false nesse contexto. )

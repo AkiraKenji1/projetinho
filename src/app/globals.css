@@ -1,17 +1,20 @@
 .painelCampeoes {
-  width: 650px;
+  width: 500px;
   height: 400px;
+
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 10px;
-  transform: translateX(100px);
+  gap: 5px;
+  transform: translateX(250px);
+  
 
 
-  background:transparent;
-  border-radius: 10px;
+  background: #050b14;
+  border: none;
+  border-radius: 0px;
 
   overflow-y: auto;
   box-sizing: initial;
@@ -26,11 +29,11 @@
 }
 
 .campeao {
-  width: 70px;
-  height: 90px;
+  width: 75px;
+  height: 95px;
 
-  background: #374151;
-  border: 1px solid #6b7280;
+  background: #071522;
+  border: 1px solid #8b744b;
   border-radius: 8px;
 
   display: flex;
@@ -44,35 +47,55 @@
 
 .campeao img {
   width: 100%;
-  height: 70px;
+  height: 73px;
   object-fit: cover;
 }
 
 .campeao span {
-  color: white;
-  font-size: 9px;
+  color: #e8d5a5;
+  font-size: 10px;
   text-align: center;
   margin-top: 3px;
 }
 
 .campeao:hover {
-  background: #64748b;
-  box-shadow: 0 0 10px white, 0 0 20px #60a5fa;
+  background: #172b3c;
+  box-shadow: 0 0 10px #c8aa6e;
   transform: scale(1.05);
+  
 }
 
 .campeao.banido {
+  background: #7f1d1d;
   filter: grayscale(100%);
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 .rotas {
+  transform: translateX(-130px);
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 
   width: 100%;
   margin-bottom: 12px;
+}
+
+.rotas button {
+  background: #071522;
+  color: #c8aa6e;
+  border: 1px solid #6b5738;
+  border-radius: 6px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.rotas button:hover {
+  background: #c8aa6e;
+  color: #071522;
+  box-shadow: 0 0 10px #c8aa6e;
 }
